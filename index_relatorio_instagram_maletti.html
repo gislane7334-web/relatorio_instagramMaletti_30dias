@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Relatório de Desempenho — Maletti Brasil (Instagram)</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.0/chart.umd.min.js"></script>
+<style>
+  :root{
+    --bg:#0c0e12;
+    --panel:#151820;
+    --panel2:#1b1f29;
+    --border:#262b36;
+    --text:#e8eaed;
+    --muted:#8b93a3;
+    --accent:#3b82f6;
+    --accent2:#06b6d4;
+    --green:#22c55e;
+    --red:#ef4444;
+    --amber:#f59e0b;
+  }
+  *{box-sizing:border-box;}
+  body{margin:0;background:var(--bg);color:var(--text);font-family:'Segoe UI',Roboto,Helvetica,Arial,sans-serif;line-height:1.5;}
+  .wrap{max-width:1160px;margin:0 auto;padding:40px 24px 80px;}
+
+  header{display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:16px;padding-bottom:28px;border-bottom:1px solid var(--border);margin-bottom:32px;}
+  header h1{font-size:26px;margin:0 0 6px;font-weight:600;}
+  header p{margin:0;color:var(--muted);font-size:14px;}
+  .badge-period{background:var(--panel2);border:1px solid var(--border);padding:8px 16px;border-radius:8px;font-size:13px;color:var(--muted);white-space:nowrap;}
+  .badge-period b{color:var(--text);}
+
+  h2.section-title{font-size:16px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:48px 0 18px;font-weight:600;}
+  h2.section-title span{color:var(--accent2);}
+
+  .kpi-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;}
+  .kpi{background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:20px;}
+  .kpi .label{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;margin-bottom:10px;}
+  .kpi .value{font-size:28px;font-weight:700;}
+  .kpi .sub2{font-size:12px;color:var(--muted);margin-top:8px;}
+
+  .grid-2{display:grid;grid-template-columns:1.2fr 1fr;gap:16px;}
+  .grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;}
+  .panel{background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:22px;}
+  .panel h3{margin:0 0 4px;font-size:15px;font-weight:600;}
+  .panel .sub{color:var(--muted);font-size:12px;margin-bottom:16px;}
+
+  table{width:100%;border-collapse:collapse;font-size:14px;}
+  th,td{padding:10px 8px;text-align:left;border-bottom:1px solid var(--border);}
+  th{color:var(--muted);font-weight:500;font-size:12px;text-transform:uppercase;letter-spacing:.03em;}
+  td.num{text-align:right;font-variant-numeric:tabular-nums;}
+  tr:last-child td{border-bottom:none;}
+
+  .chart-box{position:relative;height:220px;}
+  .chart-box.tall{height:300px;}
+
+  .insight-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px;}
+  .insight-list li{background:var(--panel2);border:1px solid var(--border);border-left:3px solid var(--accent);border-radius:8px;padding:14px 16px;font-size:14px;}
+  .insight-list li.warn{border-left-color:var(--amber);}
+  .insight-list li.bad{border-left-color:var(--red);}
+  .insight-list li.good{border-left-color:var(--green);}
+  .insight-list b{color:var(--text);}
+
+  .rec-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;}
+  .rec{background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:18px;}
+  .rec .num{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;background:var(--accent);color:#fff;font-size:13px;font-weight:700;margin-bottom:10px;}
+  .rec h4{margin:0 0 6px;font-size:14px;}
+  .rec p{margin:0;color:var(--muted);font-size:13px;}
+
+  footer{margin-top:56px;padding-top:20px;border-top:1px solid var(--border);color:var(--muted);font-size:12px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;}
+
+  @media (max-width:820px){
+    .kpi-grid{grid-template-columns:repeat(2,1fr);}
+    .grid-2,.grid-3,.rec-grid{grid-template-columns:1fr;}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div>
+      <h1>Relatório de Desempenho — Maletti Brasil</h1>
+      <p>Instagram · Perfil, seguidores, interações e alcance</p>
+    </div>
+    <div class="badge-period">Fonte: <b>Meta Business Suite</b></div>
+  </header>
+
+  <h2 class="section-title">Resumo <span>executivo</span></h2>
+  <div class="kpi-grid">
+    <div class="kpi">
+      <div class="label">Seguidores</div>
+      <div class="value">23.589</div>
+      <div class="sub2">Total de seguidores da conta</div>
+    </div>
+    <div class="kpi">
+      <div class="label">Visualizações</div>
+      <div class="value">40.825</div>
+      <div class="sub2">4.425 contas alcançadas</div>
+    </div>
+    <div class="kpi">
+      <div class="label">Interações</div>
+      <div class="value">1.446</div>
+      <div class="sub2">542 contas com engajamento</div>
+    </div>
+    <div class="kpi">
+      <div class="label">Atividade do perfil</div>
+      <div class="value">464</div>
+      <div class="sub2">429 visitas + 35 toques em links</div>
+    </div>
+  </div>
+
+  <h2 class="section-title">Alcance <span>seguidores vs não seguidores</span></h2>
+  <div class="grid-2">
+    <div class="panel">
+      <h3>Quem está vendo e interagindo</h3>
+      <div class="sub">Comparativo entre visualizações e interações</div>
+      <table>
+        <thead>
+          <tr><th>Métrica</th><th class="num">Seguidores</th><th class="num">Não seguidores</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Visualizações (40.825)</td><td class="num">37,5%</td><td class="num">62,5%</td></tr>
+          <tr><td>Interações (1.446)</td><td class="num">63,2%</td><td class="num">36,8%</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="panel">
+      <h3>Composição do alcance</h3>
+      <div class="sub">Visualizações por público</div>
+      <div class="chart-box"><canvas id="donutViews"></canvas></div>
+    </div>
+  </div>
+
+  <h2 class="section-title">Desempenho <span>por formato</span></h2>
+  <div class="grid-2">
+    <div class="panel">
+      <h3>Reels, Posts, Stories e Vídeos</h3>
+      <div class="sub">Participação em visualizações e interações</div>
+      <table>
+        <thead>
+          <tr><th>Formato</th><th class="num">% Visualizações</th><th class="num">% Interações</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Reels</td><td class="num">71,1%</td><td class="num">48,3%</td></tr>
+          <tr><td>Posts</td><td class="num">21,4%</td><td class="num">47,0%</td></tr>
+          <tr><td>Stories</td><td class="num">7,3%</td><td class="num">4,6%</td></tr>
+          <tr><td>Vídeos</td><td class="num">0,1%</td><td class="num">—</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="panel">
+      <h3>Visualizações x Interações</h3>
+      <div class="sub">Participação por formato</div>
+      <div class="chart-box"><canvas id="barFormato"></canvas></div>
+    </div>
+  </div>
+
+  <h2 class="section-title">Horários <span>mais ativos dos seguidores</span></h2>
+  <div class="panel">
+    <h3>Seguidores online por horário — Segunda-feira</h3>
+    <div class="sub">Total de seguidores: 23.589</div>
+    <div class="chart-box tall"><canvas id="barHoras"></canvas></div>
+  </div>
+
+  <h2 class="section-title">Diagnóstico</h2>
+  <ul class="insight-list">
+    <li class="good"><b>Reels é o motor de descoberta da conta:</b> concentra 71,1% das visualizações contra apenas 21,4% dos Posts. O formato está entregando alcance muito acima do peso que tem na produção — é a alavanca mais eficiente para captar contas novas.</li>
+    <li class="warn"><b>Conversão de espectador em engajamento é fraca fora da base de seguidores:</b> não seguidores respondem por 62,5% das visualizações, mas só 36,8% das interações. O conteúdo está sendo visto por muita gente nova, mas o gancho (legenda, CTA, primeiro segundo do Reel) não está convertendo essa audiência em curtida, comentário ou compartilhamento na mesma proporção.</li>
+    <li class="good"><b>Posts têm engajamento desproporcional ao alcance:</b> respondem por só 21,4% das visualizações mas geram 47% das interações — quase empatando com Reels. Isso indica que quem vê um Post da Maletti está mais propenso a interagir do que quem vê um Reels. Vale usar Posts para ações que dependem de comentário/salvamento (lançamento de produto, promoção).</li>
+    <li class="bad"><b>Stories e Vídeos são formatos subutilizados:</b> juntos, não passam de 7,4% das visualizações e 4,6% das interações. Ou a frequência de publicação nesses formatos é baixa, ou o conteúdo não está sendo empurrado para os primeiros stories do dia.</li>
+    <li class="warn"><b>Taxa de clique no link da bio é baixa:</b> das 429 visitas ao perfil, apenas 35 resultaram em toque em link externo (8,2%). Perfil está atraindo visita, mas a bio não está convertendo esse tráfego em saída para o site/loja.</li>
+    <li class="good"><b>Pico de atividade bem definido:</b> os seguidores estão mais ativos entre 9h e 15h (acima de 8.300 simultâneos), com o topo às 15h (8.558). Atividade despenca depois das 18h e fica quase nula entre 21h e 6h.</li>
+  </ul>
+
+  <h2 class="section-title">Próximos <span>passos</span></h2>
+  <div class="rec-grid">
+    <div class="rec">
+      <div class="num">1</div>
+      <h4>Publicar Reels entre 9h e 15h</h4>
+      <p>Concentrar os lançamentos de Reels na janela de pico de atividade dos seguidores (9h–15h, auge às 15h) para maximizar as primeiras horas de distribuição do algoritmo.</p>
+    </div>
+    <div class="rec">
+      <div class="num">2</div>
+      <h4>Reforçar CTA nos 3 primeiros segundos do Reels</h4>
+      <p>Como 62,5% de quem vê os Reels não segue a conta, testar ganchos diretos ("segue pra não perder") e CTA de comentário para melhorar a conversão de visualização em interação.</p>
+    </div>
+    <div class="rec">
+      <div class="num">3</div>
+      <h4>Revisar o link da bio</h4>
+      <p>Só 8,2% das visitas ao perfil geram clique no link externo. Testar um link único mais direto (ex: Linktree com oferta em destaque) para elevar essa taxa.</p>
+    </div>
+  </div>
+
+  <footer>
+    <span>Relatório gerado a partir do Meta Business Suite (Instagram) — Maletti Brasil</span>
+    <span>Métricas: Perfil, Seguidores, Interações e Insights sobre a conta</span>
+  </footer>
+
+</div>
+
+<script>
+Chart.defaults.color = '#8b93a3';
+Chart.defaults.font.family = "'Segoe UI',Roboto,Helvetica,Arial,sans-serif";
+
+new Chart(document.getElementById('donutViews'), {
+  type: 'doughnut',
+  data: {
+    labels: ['Não seguidores (62,5%)', 'Seguidores (37,5%)'],
+    datasets: [{
+      data: [62.5, 37.5],
+      backgroundColor: ['#3b82f6', '#22c55e'],
+      borderColor: '#151820',
+      borderWidth: 3
+    }]
+  },
+  options: {
+    maintainAspectRatio: false,
+    plugins: { legend: { position: 'bottom', labels: { boxWidth: 10, padding: 16, font: { size: 11 } } } },
+    cutout: '65%'
+  }
+});
+
+new Chart(document.getElementById('barFormato'), {
+  type: 'bar',
+  data: {
+    labels: ['Reels', 'Posts', 'Stories', 'Vídeos'],
+    datasets: [
+      { label: '% Visualizações', data: [71.1, 21.4, 7.3, 0.1], backgroundColor: '#3b82f6', borderRadius: 6, maxBarThickness: 36 },
+      { label: '% Interações', data: [48.3, 47.0, 4.6, 0], backgroundColor: '#06b6d4', borderRadius: 6, maxBarThickness: 36 }
+    ]
+  },
+  options: {
+    maintainAspectRatio: false,
+    scales: {
+      y: { grid: { color: '#262b36' }, ticks: { font: { size: 11 }, callback: v => v + '%' } },
+      x: { grid: { display: false }, ticks: { font: { size: 12 } } }
+    },
+    plugins: { legend: { position: 'bottom', labels: { boxWidth: 10, padding: 16, font: { size: 11 } } } }
+  }
+});
+
+new Chart(document.getElementById('barHoras'), {
+  type: 'bar',
+  data: {
+    labels: ['0h', '3h', '6h', '9h', '12h', '15h', '18h', '21h'],
+    datasets: [{
+      label: 'Seguidores ativos',
+      data: [1971, 6672, 8068, 8310, 8463, 8558, 5432, 1223],
+      backgroundColor: '#d946ef',
+      borderRadius: 6,
+      maxBarThickness: 50
+    }]
+  },
+  options: {
+    maintainAspectRatio: false,
+    indexAxis: 'y',
+    scales: {
+      x: { grid: { color: '#262b36' }, ticks: { font: { size: 11 } } },
+      y: { grid: { display: false }, ticks: { font: { size: 12 } } }
+    },
+    plugins: { legend: { display: false } }
+  }
+});
+</script>
+
+</body>
+</html>
